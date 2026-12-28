@@ -1,0 +1,65 @@
+// VeyroPages 03 — Merge sort over pseudo-random integers.
+// Run from the VeyroPages root: vey run projects/03_sorting/main.vyr
+
+fn merge_sort(items: List<Int>): List<Int> {
+    if items.length <= 1 {
+        return items
+    }
+    let mid = int(items.length / 2)
+    let left = merge_sort(items.slice(0, mid))
+    let right = merge_sort(items.slice(mid))
+
+    var out: List<Int> = []
+    var i = 0
+    var j = 0
+    while i < left.length && j < right.length {
+        if left[i] <= right[j] {
+            out.push(left[i])
+            i = i + 1
+        } else {
+            out.push(right[j])
+            j = j + 1
+        }
+    }
+    while i < left.length {
+        out.push(left[i])
+        i = i + 1
+    }
+    while j < right.length {
+        out.push(right[j])
+        j = j + 1
+    }
+    return out
+}
+
+let n = int(getenv("N", "200"))
+var seed = 42
+var data: List<Int> = []
+for i in range(0, n) {
+    seed = (seed * 31337 + 123) % 1000003
+    data.push(seed)
+}
+
+let ordered_items = merge_sort(data)
+
+var sum = 0
+var ordered = true
+for i in range(0, n) {
+    sum = sum + ordered_items[i]
+    if i > 0 && ordered_items[i] < ordered_items[i - 1] {
+        ordered = false
+    }
+}
+
+let ordered_text = match ordered {
+    true: "true"
+    false: "false"
+}
+
+print(
+    "n=" + str(n) +
+    " first=" + str(ordered_items[0]) +
+    " last=" + str(ordered_items[n - 1]) +
+    " sum=" + str(sum) +
+    " ordered=" + ordered_text
+)

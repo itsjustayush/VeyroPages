@@ -1,0 +1,34 @@
+// VeyroPages 01 — FizzBuzz with a checksum.
+// Run from the VeyroPages root: vey run projects/01_fizzbuzz/main.vyr
+let n = int(getenv("N", "100"))
+
+var fizz = 0
+var buzz = 0
+var fizzbuzz = 0
+var plain_sum = 0
+
+for i in range(1, n + 1) {
+    var hit = false
+    if i % 3 == 0 {
+        fizz = fizz + 1
+        hit = true
+    }
+    if i % 5 == 0 {
+        buzz = buzz + 1
+        hit = true
+    }
+    if i % 15 == 0 {
+        fizzbuzz = fizzbuzz + 1
+    }
+    if !hit {
+        plain_sum = plain_sum + i
+    }
+}
+
+print(
+    "n=" + str(n) +
+    " fizz=" + str(fizz) +
+    " buzz=" + str(buzz) +
+    " fizzbuzz=" + str(fizzbuzz) +
+    " plain_sum=" + str(plain_sum)
+)

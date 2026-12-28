@@ -1,0 +1,37 @@
+// VeyroPages 02 — Sieve of Eratosthenes.
+// Run from the VeyroPages root: vey run projects/02_primes/main.vyr
+let n = int(getenv("N", "10000"))
+
+var sieve: List<Bool> = []
+for i in range(0, n + 1) {
+    sieve.push(true)
+}
+if n >= 0 {
+    sieve[0] = false
+}
+if n >= 1 {
+    sieve[1] = false
+}
+
+var p = 2
+while p * p <= n {
+    if sieve[p] {
+        var j = p * p
+        while j <= n {
+            sieve[j] = false
+            j = j + p
+        }
+    }
+    p = p + 1
+}
+
+var count = 0
+var sum = 0
+for i in range(2, n + 1) {
+    if sieve[i] {
+        count = count + 1
+        sum = sum + i
+    }
+}
+
+print("n=" + str(n) + " count=" + str(count) + " sum=" + str(sum))
