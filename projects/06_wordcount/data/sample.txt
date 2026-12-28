@@ -1,0 +1,16 @@
+Veyro is an independent programming language for people and for coding
+agents. It has readable syntax, strong static types, pattern matching and
+contracts. Contracts state what a function requires and what it ensures.
+The compiler can check those conditions at runtime and report clear
+diagnostics in a machine-readable form.
+
+A language is more than syntax. A language needs a compiler, a runtime,
+a standard library, a package manager, tests and honest benchmarks. Veyro
+is built step by step. Each step adds real behaviour and tests that prove
+the behaviour.
+
+This sample file is short on purpose. It has repeated words so that word
+counts differ. Count the words, sort by count, then sort by name when two
+words have the same count. The quick brown fox jumps over the lazy dog,
+and the lazy dog sleeps in the warm sun. The fox runs fast, the dog runs
+slow, and the sun shines on both of them.

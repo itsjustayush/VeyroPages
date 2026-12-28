@@ -1,0 +1,39 @@
+// VeyroPages 06 — Word frequency count over a text file.
+// Run from the VeyroPages root: vey run projects/06_wordcount/main.vyr
+
+let repeat = int(getenv("REPEAT", "1"))
+let path = getenv("DATA", "projects/06_wordcount/data/sample.txt")
+
+var text = read_file(path).lower()
+for ch in [".", ",", ";", ":", "!", "?", "\"", "'", "(", ")", "[", "]", "-", "_", "\n", "\t"] {
+    text = text.replace(ch, " ")
+}
+let words = text.split(" ").filter(fn(w: String): Bool = w.length > 0)
+
+let counts: Map<String, Int> = {}
+for round in range(0, repeat) {
+    for w in words {
+        counts.set(w, counts.get(w, 0) + 1)
+    }
+}
+
+let unique = counts.keys().sort(fn(a: String, b: String): Int {
+    let ca = counts.get(a, 0)
+    let cb = counts.get(b, 0)
+    if ca != cb {
+        return cb - ca
+    }
+    if a < b {
+        return -1
+    }
+    if a > b {
+        return 1
+    }
+    return 0
+})
+
+print("words=" + str(words.length * repeat) + " unique=" + str(unique.length))
+for i in range(0, min(5, unique.length)) {
+    let w = unique[i]
+    print(str(i + 1) + ". " + w + ": " + str(counts.get(w, 0)))
+}

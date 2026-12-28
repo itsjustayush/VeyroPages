@@ -1,0 +1,52 @@
+// VeyroPages 05 — Integer matrix multiplication (mod 1_000_000_007).
+// Run from the VeyroPages root: vey run projects/05_matrix/main.vyr
+
+fn make_matrix(n: Int, seed_start: Int): List<List<Int>> {
+    var seed = seed_start
+    var m: List<List<Int>> = []
+    for i in range(0, n) {
+        var row: List<Int> = []
+        for j in range(0, n) {
+            seed = (seed * 31337 + 123) % 1000003
+            row.push(seed % 1000)
+        }
+        m.push(row)
+    }
+    return m
+}
+
+fn matmul(a: List<List<Int>>, b: List<List<Int>>, n: Int): List<List<Int>> {
+    var c: List<List<Int>> = []
+    for i in range(0, n) {
+        var row: List<Int> = []
+        for j in range(0, n) {
+            row.push(0)
+        }
+        c.push(row)
+    }
+    for i in range(0, n) {
+        for k in range(0, n) {
+            let aik = a[i][k]
+            for j in range(0, n) {
+                c[i][j] = (c[i][j] + aik * b[k][j]) % 1000000007
+            }
+        }
+    }
+    return c
+}
+
+let n = int(getenv("N", "12"))
+let a = make_matrix(n, 42)
+let b = make_matrix(n, 99)
+let c = matmul(a, b, n)
+
+var total = 0
+var diag = 0
+for i in range(0, n) {
+    diag = (diag + c[i][i]) % 1000000007
+    for j in range(0, n) {
+        total = (total + c[i][j]) % 1000000007
+    }
+}
+
+print("n=" + str(n) + " total=" + str(total) + " diag=" + str(diag))
