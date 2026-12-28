@@ -1,0 +1,64 @@
+// VeyroPages 10 — A small task board used for the agent-native tooling demo.
+// Run: vey run projects/10_agent_inspect/main.vyr
+// Inspect: python3 projects/10_agent_inspect/inspect.py
+
+struct Task {
+    id: Int
+    title: String
+    done: Bool
+}
+
+trait Describable {
+    fn describe(self): String
+}
+
+impl Describable for Task {
+    fn describe(self): String {
+        let status = match self.done {
+            true: "done"
+            false: "open"
+        }
+        return "#" + str(self.id) + " [" + status + "] " + self.title
+    }
+}
+
+struct Board {
+    tasks: List<Task>
+
+    fn add(self, task: Task): Board
+        requires: task.id > 0
+        ensures: result.tasks.length == self.tasks.length + 1
+    {
+        return Board(self.tasks + [task])
+    }
+
+    fn complete(self, id: Int): Board
+        requires: id > 0
+        ensures: result.tasks.length == self.tasks.length
+    {
+        var out: List<Task> = []
+        for t in self.tasks {
+            if t.id == id {
+                out.push(Task(t.id, t.title, true))
+            } else {
+                out.push(t)
+            }
+        }
+        return Board(out)
+    }
+
+    fn summary(self): String {
+        let done = self.tasks.filter(fn(t: Task): Bool = t.done).length
+        let titles = self.tasks.map(fn(t: Task): String = t.title).join(", ")
+        return str(done) + "/" + str(self.tasks.length) + " done: " + titles
+    }
+}
+
+let board = Board([])
+    .add(Task(1, "Write the spec", true))
+    .add(Task(2, "Ship v0.2 core", false))
+    .add(Task(3, "Publish VeyroPages", false))
+    .complete(2)
+
+print(board.summary())
+print(Task(3, "Publish VeyroPages", false).describe())

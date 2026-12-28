@@ -1,0 +1,4 @@
+// Deliberately wrong: this file exists to show machine-readable diagnostics.
+fn broken(): Int {
+    return "not an Int"
+}

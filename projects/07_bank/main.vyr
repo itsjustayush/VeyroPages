@@ -1,0 +1,74 @@
+// VeyroPages 07 — Bank account simulation.
+// Shows structs with methods, contracts, Result, enums, match and try/catch.
+// Run from the VeyroPages root: vey run projects/07_bank/main.vyr
+
+struct Account {
+    owner: String
+    balance: Int
+
+    fn deposit(self, amount: Int): Result<Int, String>
+        requires: amount > 0
+        ensures: match result { Ok(v): v == self.balance, Err(e): true }
+    {
+        self.balance = self.balance + amount
+        return Ok(self.balance)
+    }
+
+    fn withdraw(self, amount: Int): Result<Int, String>
+        requires: amount > 0
+        ensures: match result { Ok(v): v >= 0, Err(e): true }
+    {
+        if amount > self.balance {
+            return Err("insufficient funds")
+        }
+        self.balance = self.balance - amount
+        return Ok(self.balance)
+    }
+}
+
+enum Transaction {
+    Deposit(Int)
+    Withdraw(Int)
+}
+
+let n = int(getenv("N", "200"))
+
+var account = Account("Ada", 1000)
+var seed = 7
+var applied = 0
+var rejected = 0
+var contract_failures = 0
+
+for i in range(0, n) {
+    seed = (seed * 31337 + 123) % 1000003
+    let amount = match seed % 10 {
+        0: 0
+        _: (seed % 300) + 1
+    }
+    let tx = match seed % 2 {
+        0: Transaction.Deposit(amount)
+        _: Transaction.Withdraw(amount)
+    }
+    try {
+        match tx {
+            Transaction.Deposit(a): match account.deposit(a) {
+                Ok(v): applied = applied + 1
+                Err(e): rejected = rejected + 1
+            }
+            Transaction.Withdraw(a): match account.withdraw(a) {
+                Ok(v): applied = applied + 1
+                Err(e): rejected = rejected + 1
+            }
+        }
+    } catch e {
+        rejected = rejected + 1
+        contract_failures = contract_failures + 1
+    }
+}
+
+print(
+    "balance=" + str(account.balance) +
+    " applied=" + str(applied) +
+    " rejected=" + str(rejected) +
+    " contract_failures=" + str(contract_failures)
+)

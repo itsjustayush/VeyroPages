@@ -1,0 +1,67 @@
+// VeyroPages 08 — Rock, Paper, Scissors tournament simulation.
+// Run from the VeyroPages root: vey run projects/08_rps/main.vyr
+
+enum Move {
+    Rock
+    Paper
+    Scissors
+}
+
+enum Outcome {
+    Win
+    Lose
+    Draw
+}
+
+fn move_from(n: Int): Move {
+    return match n % 3 {
+        0: Move.Rock
+        1: Move.Paper
+        _: Move.Scissors
+    }
+}
+
+fn outcome(a: Move, b: Move): Outcome {
+    if a == b {
+        return Outcome.Draw
+    }
+    return match a {
+        Move.Rock: match b {
+            Move.Scissors: Outcome.Win
+            _: Outcome.Lose
+        }
+        Move.Paper: match b {
+            Move.Rock: Outcome.Win
+            _: Outcome.Lose
+        }
+        Move.Scissors: match b {
+            Move.Paper: Outcome.Win
+            _: Outcome.Lose
+        }
+    }
+}
+
+let n = int(getenv("N", "300"))
+var seed = 11
+var wins = 0
+var losses = 0
+var draws = 0
+
+for i in range(0, n) {
+    seed = (seed * 31337 + 123) % 1000003
+    let a = move_from(i)
+    let b = move_from(seed)
+    match outcome(a, b) {
+        Outcome.Win: wins = wins + 1
+        Outcome.Lose: losses = losses + 1
+        Outcome.Draw: draws = draws + 1
+    }
+}
+
+print(
+    "rounds=" + str(n) +
+    " wins=" + str(wins) +
+    " losses=" + str(losses) +
+    " draws=" + str(draws) +
+    " score=" + str(wins - losses)
+)

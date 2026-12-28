@@ -1,0 +1,70 @@
+// VeyroPages 09 — RPN (reverse Polish notation) calculator.
+// Shows Result, match on strings, try/catch and integer division.
+// Run from the VeyroPages root: vey run projects/09_rpn/main.vyr
+
+fn eval_rpn(expr: String): Result<Int, String> {
+    let tokens = expr.split(" ")
+    var stack: List<Int> = []
+
+    for tok in tokens {
+        let op = match tok {
+            "+": 1
+            "-": 2
+            "*": 3
+            "/": 4
+            _: 0
+        }
+        if op == 0 {
+            try {
+                stack.push(int(tok))
+            } catch e {
+                return Err("bad number: " + tok)
+            }
+        } else {
+            if stack.length < 2 {
+                return Err("stack underflow")
+            }
+            let b = stack.pop()
+            let a = stack.pop()
+            if op == 1 {
+                stack.push(a + b)
+            } else if op == 2 {
+                stack.push(a - b)
+            } else if op == 3 {
+                stack.push(a * b)
+            } else {
+                if b == 0 {
+                    return Err("division by zero")
+                }
+                stack.push(int(a / b))
+            }
+        }
+    }
+
+    if stack.length != 1 {
+        return Err("bad expression")
+    }
+    return Ok(stack[0])
+}
+
+fn show(r: Result<Int, String>): String {
+    return match r {
+        Ok(v): "ok " + str(v)
+        Err(e): "err " + e
+    }
+}
+
+let exprs = [
+    "3 4 +",
+    "5 1 2 + 4 * + 3 -",
+    "2 3 4 * +",
+    "7 2 /",
+    "1 0 /",
+    "2 +",
+    "x 1 +",
+    "6 7"
+]
+
+for e in exprs {
+    print(e + " = " + show(eval_rpn(e)))
+}
