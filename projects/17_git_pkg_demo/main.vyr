@@ -1,0 +1,4 @@
+// VeyroPages 17 — Go-style Git package consumer demo.
+// Run `python3 projects/17_git_pkg_demo/inspect.py` to create a local git
+// package repo, install it with `vey add file://...`, lock its SHA-256, and run.
+print("git_pkg_demo=use inspect.py for end-to-end git add/install/run + live HTTP check")

@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-30T14:16:43+00:00",
-  "veyro_version": "vey 0.4.0",
+  "generated_utc": "2026-12-30T15:19:22+00:00",
+  "veyro_version": "vey 0.6.0",
   "python_version": "Python 3.12.16",
   "backend": "native Rust compiler + stack bytecode VM",
   "platform": "Linux-6.18.65-x86_64-with-glibc2.39",
@@ -8,14 +8,14 @@
   "cpu_count": 4,
   "veyro_cli": "/home/antigravity/itsjustayush/VeyroLang/rust/target/release/vey",
   "startup": {
-    "veyro_hello_median_ms": 3.85,
-    "python_hello_median_ms": 27.05
+    "veyro_hello_median_ms": 3.61,
+    "python_hello_median_ms": 26.33
   },
   "summary": {
     "projects": 8,
     "veyro_slower": 1,
     "veyro_faster_or_equal": 7,
-    "median_ratio": 0.81,
+    "median_ratio": 0.78,
     "all_outputs_matched": true,
     "all_checks_ok": true
   },
@@ -28,31 +28,31 @@
       "repeats": 5,
       "output_matched": true,
       "veyro": {
-        "median_ms": 67.11,
-        "min_ms": 65.87,
-        "max_ms": 86.95,
+        "median_ms": 79.19,
+        "min_ms": 69.72,
+        "max_ms": 90.07,
         "all_ms": [
-          65.87,
-          67.11,
-          74.98,
-          86.95,
-          66.21
+          82.93,
+          90.07,
+          79.19,
+          70.41,
+          69.72
         ]
       },
       "python": {
-        "median_ms": 122.92,
-        "min_ms": 117.13,
-        "max_ms": 130.13,
+        "median_ms": 145.77,
+        "min_ms": 125.22,
+        "max_ms": 167.35,
         "all_ms": [
-          119.91,
-          122.92,
-          130.13,
-          117.13,
-          125.46
+          136.65,
+          125.22,
+          166.52,
+          167.35,
+          145.77
         ]
       },
-      "ratio": 0.55,
-      "check_median_ms": 3.42,
+      "ratio": 0.54,
+      "check_median_ms": 5.82,
       "check_ok": true
     },
     {
@@ -63,31 +63,31 @@
       "repeats": 5,
       "output_matched": true,
       "veyro": {
-        "median_ms": 82.9,
-        "min_ms": 69.79,
-        "max_ms": 85.1,
+        "median_ms": 94.58,
+        "min_ms": 77.52,
+        "max_ms": 100.17,
         "all_ms": [
-          85.1,
-          69.79,
-          80.16,
-          83.8,
-          82.9
+          100.17,
+          87.96,
+          100.09,
+          77.52,
+          94.58
         ]
       },
       "python": {
-        "median_ms": 165.59,
-        "min_ms": 151.72,
-        "max_ms": 175.35,
+        "median_ms": 191.15,
+        "min_ms": 169.46,
+        "max_ms": 191.91,
         "all_ms": [
-          165.59,
-          163.61,
-          151.72,
-          175.35,
-          172.4
+          169.46,
+          191.91,
+          191.15,
+          191.79,
+          177.01
         ]
       },
-      "ratio": 0.5,
-      "check_median_ms": 3.47,
+      "ratio": 0.49,
+      "check_median_ms": 3.66,
       "check_ok": true
     },
     {
@@ -98,31 +98,31 @@
       "repeats": 5,
       "output_matched": true,
       "veyro": {
-        "median_ms": 85.12,
-        "min_ms": 83.34,
-        "max_ms": 87.64,
+        "median_ms": 90.85,
+        "min_ms": 83.67,
+        "max_ms": 106.91,
         "all_ms": [
-          87.64,
-          84.24,
-          87.14,
-          85.12,
-          83.34
+          83.67,
+          94.7,
+          90.85,
+          106.91,
+          86.46
         ]
       },
       "python": {
-        "median_ms": 85.55,
-        "min_ms": 79.92,
-        "max_ms": 92.16,
+        "median_ms": 91.46,
+        "min_ms": 84.93,
+        "max_ms": 106.3,
         "all_ms": [
-          91.89,
-          82.14,
-          85.55,
-          79.92,
-          92.16
+          91.46,
+          86.74,
+          101.46,
+          106.3,
+          84.93
         ]
       },
       "ratio": 0.99,
-      "check_median_ms": 3.71,
+      "check_median_ms": 4.12,
       "check_ok": true
     },
     {
@@ -133,31 +133,31 @@
       "repeats": 5,
       "output_matched": true,
       "veyro": {
-        "median_ms": 82.02,
-        "min_ms": 73.67,
-        "max_ms": 100.53,
+        "median_ms": 69.14,
+        "min_ms": 60.57,
+        "max_ms": 84.29,
         "all_ms": [
-          73.67,
-          82.02,
-          91.0,
-          79.72,
-          100.53
+          62.28,
+          60.57,
+          84.29,
+          69.14,
+          79.57
         ]
       },
       "python": {
-        "median_ms": 93.89,
-        "min_ms": 91.98,
-        "max_ms": 95.47,
+        "median_ms": 101.59,
+        "min_ms": 97.41,
+        "max_ms": 104.86,
         "all_ms": [
-          93.89,
-          92.73,
-          95.11,
-          91.98,
-          95.47
+          104.86,
+          101.59,
+          97.76,
+          102.85,
+          97.41
         ]
       },
-      "ratio": 0.87,
-      "check_median_ms": 6.56,
+      "ratio": 0.68,
+      "check_median_ms": 3.5,
       "check_ok": true
     },
     {
@@ -168,31 +168,31 @@
       "repeats": 5,
       "output_matched": true,
       "veyro": {
-        "median_ms": 173.76,
-        "min_ms": 160.61,
-        "max_ms": 213.6,
+        "median_ms": 178.64,
+        "min_ms": 165.53,
+        "max_ms": 242.68,
         "all_ms": [
-          173.76,
-          166.31,
-          177.59,
-          213.6,
-          160.61
+          165.53,
+          167.82,
+          242.68,
+          178.64,
+          182.43
         ]
       },
       "python": {
-        "median_ms": 157.3,
-        "min_ms": 138.66,
-        "max_ms": 180.9,
+        "median_ms": 137.72,
+        "min_ms": 127.89,
+        "max_ms": 157.09,
         "all_ms": [
-          180.9,
-          144.42,
-          170.61,
-          138.66,
-          157.3
+          141.39,
+          130.07,
+          137.72,
+          157.09,
+          127.89
         ]
       },
-      "ratio": 1.1,
-      "check_median_ms": 3.71,
+      "ratio": 1.3,
+      "check_median_ms": 5.01,
       "check_ok": true
     },
     {
@@ -203,31 +203,31 @@
       "repeats": 5,
       "output_matched": true,
       "veyro": {
-        "median_ms": 7.66,
-        "min_ms": 6.98,
-        "max_ms": 10.29,
+        "median_ms": 11.3,
+        "min_ms": 8.69,
+        "max_ms": 14.31,
         "all_ms": [
-          6.98,
-          7.24,
-          7.66,
-          10.29,
-          8.97
+          14.31,
+          8.69,
+          11.3,
+          11.48,
+          10.34
         ]
       },
       "python": {
-        "median_ms": 31.23,
-        "min_ms": 27.77,
-        "max_ms": 36.89,
+        "median_ms": 30.36,
+        "min_ms": 25.8,
+        "max_ms": 42.16,
         "all_ms": [
-          27.77,
-          36.89,
-          31.23,
-          28.17,
-          31.92
+          35.13,
+          25.8,
+          42.16,
+          30.36,
+          27.23
         ]
       },
-      "ratio": 0.25,
-      "check_median_ms": 3.72,
+      "ratio": 0.37,
+      "check_median_ms": 3.78,
       "check_ok": true
     },
     {
@@ -238,31 +238,31 @@
       "repeats": 5,
       "output_matched": true,
       "veyro": {
-        "median_ms": 66.65,
-        "min_ms": 64.96,
-        "max_ms": 79.85,
+        "median_ms": 72.43,
+        "min_ms": 67.01,
+        "max_ms": 79.98,
         "all_ms": [
-          64.96,
-          79.85,
-          66.65,
-          67.2,
-          66.09
+          72.43,
+          75.35,
+          71.78,
+          67.01,
+          79.98
         ]
       },
       "python": {
-        "median_ms": 73.48,
-        "min_ms": 71.06,
-        "max_ms": 80.35,
+        "median_ms": 75.81,
+        "min_ms": 68.49,
+        "max_ms": 91.45,
         "all_ms": [
-          80.35,
-          74.23,
-          72.37,
-          71.06,
-          73.48
+          68.49,
+          91.26,
+          91.45,
+          69.14,
+          75.81
         ]
       },
-      "ratio": 0.91,
-      "check_median_ms": 6.56,
+      "ratio": 0.96,
+      "check_median_ms": 5.17,
       "check_ok": true
     },
     {
@@ -273,31 +273,31 @@
       "repeats": 5,
       "output_matched": true,
       "veyro": {
-        "median_ms": 109.7,
-        "min_ms": 96.28,
-        "max_ms": 113.55,
+        "median_ms": 118.44,
+        "min_ms": 103.97,
+        "max_ms": 136.21,
         "all_ms": [
-          101.39,
-          112.47,
-          113.55,
-          109.7,
-          96.28
+          136.21,
+          118.44,
+          136.1,
+          111.4,
+          103.97
         ]
       },
       "python": {
-        "median_ms": 144.38,
-        "min_ms": 134.92,
-        "max_ms": 184.19,
+        "median_ms": 133.94,
+        "min_ms": 130.32,
+        "max_ms": 141.66,
         "all_ms": [
-          134.92,
-          135.79,
-          172.24,
-          144.38,
-          184.19
+          133.94,
+          141.66,
+          130.74,
+          138.34,
+          130.32
         ]
       },
-      "ratio": 0.76,
-      "check_median_ms": 5.12,
+      "ratio": 0.88,
+      "check_median_ms": 3.59,
       "check_ok": true
     }
   ]

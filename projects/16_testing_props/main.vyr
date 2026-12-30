@@ -1,0 +1,25 @@
+// VeyroPages 16 — Assertions and deterministic property-based testing.
+import testing
+
+testing.assert_eq(6 * 7, 42)
+testing.assert_ne("veyro", "python")
+testing.assert_true(10 > 3)
+testing.assert_false(10 < 3)
+let approx = testing.approx_eq(0.1 + 0.2, 0.3, 0.0001)
+
+fn prop_add_zero(x: Int): Bool {
+    return x + 0 == x && 0 + x == x
+}
+
+fn prop_double_neg(x: Int): Bool {
+    return -(-x) == x
+}
+
+fn prop_square_nonneg(x: Int): Bool {
+    return x * x >= 0
+}
+
+let p1 = testing.forall_int(100, -1000, 1000, prop_add_zero)
+let p2 = testing.forall_int(100, -1000, 1000, prop_double_neg)
+let p3 = testing.forall_int(100, -1000, 1000, prop_square_nonneg)
+print("approx=" + str(approx) + " props=" + str(p1 && p2 && p3) + " trials=300")
