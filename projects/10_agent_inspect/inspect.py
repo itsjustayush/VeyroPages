@@ -21,6 +21,9 @@ def find_cli():
     env = os.environ.get("VEYRO_CLI")
     candidates = [
         env,
+        ROOT.parent / "VeyroLang" / "rust" / "target" / "release" / "vey",
+        ROOT.parent / "rust" / "target" / "release" / "vey",
+        ROOT / "VeyroLang" / "rust" / "target" / "release" / "vey",
         ROOT.parent / "VeyroLang" / "compiler" / "src" / "cli.ts",
         ROOT.parent / "compiler" / "src" / "cli.ts",
         ROOT / "VeyroLang" / "compiler" / "src" / "cli.ts",
@@ -28,15 +31,22 @@ def find_cli():
     for c in candidates:
         if c and Path(c).exists():
             return Path(c)
-    raise SystemExit("Cannot find Veyro CLI. Set VEYRO_CLI to compiler/src/cli.ts")
+    raise SystemExit("Cannot find Veyro CLI. Set VEYRO_CLI to the vey binary (or compiler/src/cli.ts)")
+
+
+def cli_cmd(cli, *args):
+    """Build the command line. Native binaries run directly; .ts needs node."""
+    if cli.suffix == ".ts":
+        node = shutil.which("node")
+        if not node:
+            raise SystemExit("node is required to run the TypeScript reference CLI")
+        return [node, str(cli), *args]
+    return [str(cli), *args]
 
 
 def vey(*args):
-    node = shutil.which("node")
-    if not node:
-        raise SystemExit("node is required")
     return subprocess.run(
-        [node, str(find_cli()), *args],
+        cli_cmd(find_cli(), *args),
         cwd=HERE,
         capture_output=True,
         text=True,
