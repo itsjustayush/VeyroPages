@@ -1,303 +1,111 @@
 {
-  "generated_utc": "2026-12-28T21:40:17+00:00",
-  "veyro_version": "vey 0.2.0",
+  "generated_utc": "2026-12-30T08:10:41+00:00",
+  "veyro_version": "vey 0.3.0",
   "python_version": "Python 3.12.3",
-  "node_version": "v24.22.1",
+  "backend": "native Rust compiler + stack bytecode VM",
   "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.39",
   "machine": "x86_64",
   "cpu_count": 2,
-  "veyro_cli": "/workspace/chats/a8008e170b72a575c5e1778a/compiler/src/cli.ts",
+  "veyro_cli": "/workspace/chats/a8008e170b72a575c5e1778a/rust/target/release/vey",
   "startup": {
-    "veyro_hello_median_ms": 368.6,
-    "python_hello_median_ms": 56.91
+    "veyro_hello_median_ms": 5.13,
+    "python_hello_median_ms": 21.87
   },
   "summary": {
     "projects": 8,
-    "veyro_slower": 8,
-    "veyro_faster_or_equal": 0,
-    "median_ratio": 7.53,
+    "veyro_slower": 7,
+    "veyro_faster_or_equal": 1,
+    "median_ratio": 2.3,
     "all_outputs_matched": true,
     "all_checks_ok": true
   },
   "entries": [
     {
       "project": "01_fizzbuzz",
-      "env": {
-        "N": "200000"
-      },
+      "env": {"N": "200000"},
       "repeats": 5,
       "output_matched": true,
-      "veyro": {
-        "median_ms": 744.59,
-        "min_ms": 698.19,
-        "max_ms": 771.3,
-        "all_ms": [
-          721.74,
-          771.3,
-          744.59,
-          746.84,
-          698.19
-        ]
-      },
-      "python": {
-        "median_ms": 110.39,
-        "min_ms": 106.1,
-        "max_ms": 125.9,
-        "all_ms": [
-          109.44,
-          125.9,
-          106.1,
-          110.39,
-          120.46
-        ]
-      },
-      "ratio": 6.75,
-      "check_median_ms": 356.71,
+      "veyro": {"median_ms": 198.42, "min_ms": 187.29, "max_ms": 221.28, "all_ms": [202.69, 221.28, 198.42, 187.29, 191.08]},
+      "python": {"median_ms": 89.96, "min_ms": 88.95, "max_ms": 109.31, "all_ms": [89.79, 89.96, 109.31, 94.73, 88.95]},
+      "ratio": 2.21,
+      "check_median_ms": 5.7,
       "check_ok": true
     },
     {
       "project": "02_primes",
-      "env": {
-        "N": "200000"
-      },
+      "env": {"N": "200000"},
       "repeats": 5,
       "output_matched": true,
-      "veyro": {
-        "median_ms": 1065.66,
-        "min_ms": 1043.77,
-        "max_ms": 1144.64,
-        "all_ms": [
-          1047.0,
-          1065.66,
-          1144.64,
-          1043.77,
-          1081.31
-        ]
-      },
-      "python": {
-        "median_ms": 155.41,
-        "min_ms": 147.67,
-        "max_ms": 164.94,
-        "all_ms": [
-          147.67,
-          155.48,
-          155.41,
-          164.94,
-          151.19
-        ]
-      },
-      "ratio": 6.86,
-      "check_median_ms": 375.0,
+      "veyro": {"median_ms": 285.44, "min_ms": 273.88, "max_ms": 326.02, "all_ms": [285.44, 326.02, 280.87, 296.89, 273.88]},
+      "python": {"median_ms": 119.15, "min_ms": 117.78, "max_ms": 133.4, "all_ms": [133.4, 119.15, 123.5, 118.04, 117.78]},
+      "ratio": 2.4,
+      "check_median_ms": 6.46,
       "check_ok": true
     },
     {
       "project": "03_sorting",
-      "env": {
-        "N": "12000"
-      },
+      "env": {"N": "12000"},
       "repeats": 5,
       "output_matched": true,
-      "veyro": {
-        "median_ms": 972.63,
-        "min_ms": 966.26,
-        "max_ms": 1198.61,
-        "all_ms": [
-          1198.61,
-          966.26,
-          972.63,
-          972.44,
-          975.47
-        ]
-      },
-      "python": {
-        "median_ms": 94.19,
-        "min_ms": 78.42,
-        "max_ms": 106.35,
-        "all_ms": [
-          78.42,
-          89.04,
-          106.35,
-          103.06,
-          94.19
-        ]
-      },
-      "ratio": 10.33,
-      "check_median_ms": 316.14,
+      "veyro": {"median_ms": 212.37, "min_ms": 207.16, "max_ms": 238.49, "all_ms": [209.45, 212.37, 207.16, 220.08, 238.49]},
+      "python": {"median_ms": 58.5, "min_ms": 56.06, "max_ms": 65.88, "all_ms": [65.88, 62.26, 58.5, 58.09, 56.06]},
+      "ratio": 3.63,
+      "check_median_ms": 8.6,
       "check_ok": true
     },
     {
       "project": "04_fibonacci",
-      "env": {
-        "N": "400000"
-      },
+      "env": {"N": "400000"},
       "repeats": 5,
       "output_matched": true,
-      "veyro": {
-        "median_ms": 809.21,
-        "min_ms": 711.71,
-        "max_ms": 864.16,
-        "all_ms": [
-          711.71,
-          808.22,
-          832.9,
-          864.16,
-          809.21
-        ]
-      },
-      "python": {
-        "median_ms": 111.31,
-        "min_ms": 96.07,
-        "max_ms": 124.34,
-        "all_ms": [
-          124.34,
-          111.31,
-          100.83,
-          96.07,
-          113.45
-        ]
-      },
-      "ratio": 7.27,
-      "check_median_ms": 337.57,
+      "veyro": {"median_ms": 223.53, "min_ms": 220.36, "max_ms": 244.74, "all_ms": [225.34, 244.74, 223.53, 220.64, 220.36]},
+      "python": {"median_ms": 72.12, "min_ms": 70.92, "max_ms": 75.89, "all_ms": [72.12, 70.92, 71.34, 75.89, 73.73]},
+      "ratio": 3.1,
+      "check_median_ms": 5.77,
       "check_ok": true
     },
     {
       "project": "05_matrix",
-      "env": {
-        "N": "80"
-      },
+      "env": {"N": "80"},
       "repeats": 5,
       "output_matched": true,
-      "veyro": {
-        "median_ms": 1487.0,
-        "min_ms": 1430.88,
-        "max_ms": 1652.85,
-        "all_ms": [
-          1430.88,
-          1475.94,
-          1652.85,
-          1487.0,
-          1591.07
-        ]
-      },
-      "python": {
-        "median_ms": 147.32,
-        "min_ms": 128.46,
-        "max_ms": 159.66,
-        "all_ms": [
-          128.46,
-          147.32,
-          139.79,
-          159.04,
-          159.66
-        ]
-      },
-      "ratio": 10.09,
-      "check_median_ms": 344.55,
+      "veyro": {"median_ms": 442.56, "min_ms": 414.05, "max_ms": 465.09, "all_ms": [465.09, 447.76, 421.58, 414.05, 442.56]},
+      "python": {"median_ms": 113.64, "min_ms": 107.25, "max_ms": 119.49, "all_ms": [107.25, 115.83, 119.49, 112.38, 113.64]},
+      "ratio": 3.89,
+      "check_median_ms": 8.5,
       "check_ok": true
     },
     {
       "project": "06_wordcount",
-      "env": {
-        "REPEAT": "40"
-      },
+      "env": {"REPEAT": "40"},
       "repeats": 5,
       "output_matched": true,
-      "veyro": {
-        "median_ms": 419.4,
-        "min_ms": 397.82,
-        "max_ms": 443.12,
-        "all_ms": [
-          419.4,
-          397.82,
-          439.3,
-          413.8,
-          443.12
-        ]
-      },
-      "python": {
-        "median_ms": 53.94,
-        "min_ms": 52.15,
-        "max_ms": 63.0,
-        "all_ms": [
-          57.32,
-          53.94,
-          52.15,
-          63.0,
-          53.92
-        ]
-      },
-      "ratio": 7.78,
-      "check_median_ms": 387.98,
+      "veyro": {"median_ms": 17.64, "min_ms": 16.84, "max_ms": 21.81, "all_ms": [16.84, 17.97, 17.4, 21.81, 17.64]},
+      "python": {"median_ms": 34.84, "min_ms": 25.6, "max_ms": 45.63, "all_ms": [34.84, 36.73, 45.63, 30.35, 25.6]},
+      "ratio": 0.51,
+      "check_median_ms": 6.65,
       "check_ok": true
     },
     {
       "project": "07_bank",
-      "env": {
-        "N": "30000"
-      },
+      "env": {"N": "30000"},
       "repeats": 5,
       "output_matched": true,
-      "veyro": {
-        "median_ms": 823.01,
-        "min_ms": 770.56,
-        "max_ms": 943.45,
-        "all_ms": [
-          943.45,
-          851.24,
-          823.01,
-          776.31,
-          770.56
-        ]
-      },
-      "python": {
-        "median_ms": 79.88,
-        "min_ms": 69.71,
-        "max_ms": 86.09,
-        "all_ms": [
-          79.88,
-          75.84,
-          69.71,
-          82.06,
-          86.09
-        ]
-      },
-      "ratio": 10.3,
-      "check_median_ms": 421.96,
+      "veyro": {"median_ms": 135.59, "min_ms": 124.55, "max_ms": 136.64, "all_ms": [124.55, 135.59, 136.64, 126.73, 136.34]},
+      "python": {"median_ms": 61.72, "min_ms": 58.04, "max_ms": 65.85, "all_ms": [58.98, 65.85, 65.45, 61.72, 58.04]},
+      "ratio": 2.2,
+      "check_median_ms": 7.66,
       "check_ok": true
     },
     {
       "project": "08_rps",
-      "env": {
-        "N": "60000"
-      },
+      "env": {"N": "60000"},
       "repeats": 5,
       "output_matched": true,
-      "veyro": {
-        "median_ms": 936.29,
-        "min_ms": 863.14,
-        "max_ms": 988.13,
-        "all_ms": [
-          925.94,
-          936.29,
-          863.14,
-          940.73,
-          988.13
-        ]
-      },
-      "python": {
-        "median_ms": 215.88,
-        "min_ms": 198.64,
-        "max_ms": 235.89,
-        "all_ms": [
-          225.16,
-          211.45,
-          215.88,
-          198.64,
-          235.89
-        ]
-      },
-      "ratio": 4.34,
-      "check_median_ms": 390.67,
+      "veyro": {"median_ms": 183.14, "min_ms": 181.79, "max_ms": 189.35, "all_ms": [189.35, 186.26, 182.32, 183.14, 181.79]},
+      "python": {"median_ms": 93.4, "min_ms": 92.46, "max_ms": 114.44, "all_ms": [92.46, 93.4, 114.44, 113.45, 93.17]},
+      "ratio": 1.96,
+      "check_median_ms": 6.37,
       "check_ok": true
     }
   ]
