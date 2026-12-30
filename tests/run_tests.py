@@ -5,7 +5,7 @@ Usage (from the VeyroPages repository root):
     python3 tests/run_tests.py
 
 The Veyro CLI is found from VEYRO_CLI, a sibling VeyroLang clone, or the
-local workspace layout (../compiler/src/cli.ts).
+local workspace layout (../rust/target/release/vey, the native Rust binary).
 """
 
 import os
@@ -22,6 +22,9 @@ def find_cli():
     env = os.environ.get("VEYRO_CLI")
     candidates = [
         env,
+        ROOT.parent / "VeyroLang" / "rust" / "target" / "release" / "vey",
+        ROOT.parent / "rust" / "target" / "release" / "vey",
+        ROOT / "VeyroLang" / "rust" / "target" / "release" / "vey",
         ROOT.parent / "VeyroLang" / "compiler" / "src" / "cli.ts",
         ROOT.parent / "compiler" / "src" / "cli.ts",
         ROOT / "VeyroLang" / "compiler" / "src" / "cli.ts",
@@ -29,7 +32,17 @@ def find_cli():
     for c in candidates:
         if c and Path(c).exists():
             return Path(c)
-    raise SystemExit("Cannot find Veyro CLI. Set VEYRO_CLI to compiler/src/cli.ts")
+    raise SystemExit("Cannot find Veyro CLI. Set VEYRO_CLI to the vey binary (or compiler/src/cli.ts)")
+
+
+def cli_cmd(cli, *args):
+    """Build the command line. Native binaries run directly; .ts needs node."""
+    if cli.suffix == ".ts":
+        node = shutil.which("node")
+        if not node:
+            raise SystemExit("node is required to run the TypeScript reference CLI")
+        return [node, str(cli), *args]
+    return [str(cli), *args]
 
 
 def run(cmd):
@@ -38,8 +51,6 @@ def run(cmd):
 
 
 def main():
-    if not NODE:
-        raise SystemExit("node is required")
     cli = find_cli()
     projects = sorted(
         p for p in (ROOT / "projects").iterdir() if p.is_dir() and (p / "main.vyr").exists()
@@ -50,7 +61,7 @@ def main():
         name = p.name
         total += 1
         py = p / "python" / "main.py"
-        veyro = run([NODE, str(cli), "run", str(p / "main.vyr")])
+        veyro = run(cli_cmd(cli, "run", str(p / "main.vyr")))
 
         if not py.exists():
             ok = veyro.returncode == 0 and veyro.stdout.strip() != ""
