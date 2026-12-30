@@ -2,7 +2,7 @@
   "protocol": "macaw",
   "version": "0.1",
   "project_id": "project_veyropages",
-  "updated_at": "2026-12-30T15:20:41Z",
+  "updated_at": "2026-12-30T15:33:15Z",
   "tasks": [
     {
       "contract_id": "v0.6-module-tests",
@@ -29,6 +29,29 @@
       ],
       "deliverables": [
         "v0.6-module-tests"
+      ]
+    },
+    {
+      "contract_id": "v0.7-full-verification",
+      "project_id": "project_veyropages",
+      "objective": "Add VeyroPages projects 18-21 verifying all v0.7 modules, multi-runtime VUPI, parallel isolate tasks, REPL/LSP JSON-RPC/trace tooling, and expand native C99 benchmarks to 07_bank, 08_rps, and 09_rpn.",
+      "requester_agent": "agent.local/antigravity",
+      "assigned_agent": "agent.local/antigravity",
+      "branch": "agent/antigravity/v0.7-full-verification",
+      "status": "COMPLETED",
+      "allowed_paths": [
+        "projects/18_stdlib_v07",
+        "projects/19_vupi_multi_tasks",
+        "projects/20_lsp_repl_trace",
+        "projects/21_native_full_suite",
+        "benchmarks/native_bench.py",
+        "benchmarks/native_results.json",
+        "benchmarks/results.json",
+        "REPORT.md",
+        "README.md"
+      ],
+      "deliverables": [
+        "v0.7-full-verification"
       ]
     }
   ]

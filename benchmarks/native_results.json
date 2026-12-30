@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-30T15:19:01+00:00",
-  "veyro_version": "vey 0.6.0",
+  "generated_utc": "2026-12-30T15:32:08+00:00",
+  "veyro_version": "vey 0.7.0",
   "python_version": "Python 3.12.16",
   "platform": "Linux-6.18.65-x86_64-with-glibc2.39",
   "machine": "x86_64",
@@ -13,12 +13,12 @@
         "N": "200000"
       },
       "repeats": 5,
-      "build_ms": 143.21,
-      "native_ms": 3.29,
-      "vm_ms": 67.39,
-      "python_ms": 116.93,
-      "speedup_vs_python": 35.54,
-      "speedup_vs_vm": 20.48,
+      "build_ms": 126.9,
+      "native_ms": 2.92,
+      "vm_ms": 77.44,
+      "python_ms": 146.4,
+      "speedup_vs_python": 50.14,
+      "speedup_vs_vm": 26.52,
       "output_matched": true
     },
     {
@@ -28,12 +28,12 @@
         "N": "200000"
       },
       "repeats": 5,
-      "build_ms": 150.61,
-      "native_ms": 5.83,
-      "vm_ms": 129.13,
-      "python_ms": 224.36,
-      "speedup_vs_python": 38.48,
-      "speedup_vs_vm": 22.15,
+      "build_ms": 202.97,
+      "native_ms": 4.59,
+      "vm_ms": 83.8,
+      "python_ms": 203.53,
+      "speedup_vs_python": 44.34,
+      "speedup_vs_vm": 18.26,
       "output_matched": true
     },
     {
@@ -43,12 +43,12 @@
         "N": "12000"
       },
       "repeats": 5,
-      "build_ms": 196.85,
-      "native_ms": 11.73,
-      "vm_ms": 104.85,
-      "python_ms": 140.49,
-      "speedup_vs_python": 11.98,
-      "speedup_vs_vm": 8.94,
+      "build_ms": 179.71,
+      "native_ms": 10.5,
+      "vm_ms": 94.11,
+      "python_ms": 94.15,
+      "speedup_vs_python": 8.97,
+      "speedup_vs_vm": 8.96,
       "output_matched": true
     },
     {
@@ -58,12 +58,12 @@
         "N": "400000"
       },
       "repeats": 5,
-      "build_ms": 194.29,
-      "native_ms": 5.55,
-      "vm_ms": 102.04,
-      "python_ms": 94.48,
-      "speedup_vs_python": 17.02,
-      "speedup_vs_vm": 18.39,
+      "build_ms": 191.87,
+      "native_ms": 4.37,
+      "vm_ms": 78.24,
+      "python_ms": 95.73,
+      "speedup_vs_python": 21.91,
+      "speedup_vs_vm": 17.9,
       "output_matched": true
     },
     {
@@ -73,20 +73,50 @@
         "N": "80"
       },
       "repeats": 5,
-      "build_ms": 200.27,
-      "native_ms": 4.47,
-      "vm_ms": 163.69,
-      "python_ms": 133.5,
-      "speedup_vs_python": 29.87,
-      "speedup_vs_vm": 36.62,
+      "build_ms": 181.21,
+      "native_ms": 5.91,
+      "vm_ms": 163.52,
+      "python_ms": 140.95,
+      "speedup_vs_python": 23.85,
+      "speedup_vs_vm": 27.67,
+      "output_matched": true
+    },
+    {
+      "project": "07_bank",
+      "supported": true,
+      "env": {
+        "N": "30000"
+      },
+      "repeats": 5,
+      "build_ms": 140.85,
+      "native_ms": 5.19,
+      "vm_ms": 88.3,
+      "python_ms": 81.19,
+      "speedup_vs_python": 15.64,
+      "speedup_vs_vm": 17.01,
+      "output_matched": true
+    },
+    {
+      "project": "08_rps",
+      "supported": true,
+      "env": {
+        "N": "60000"
+      },
+      "repeats": 5,
+      "build_ms": 187.95,
+      "native_ms": 5.64,
+      "vm_ms": 109.51,
+      "python_ms": 154.89,
+      "speedup_vs_python": 27.46,
+      "speedup_vs_vm": 19.42,
       "output_matched": true
     }
   ],
   "wasm_kernel": {
     "supported": true,
-    "build_ms": 7.04,
+    "build_ms": 3.89,
     "bytes": 90,
     "result": "50000005000000",
-    "ms": 29.68
+    "ms": 29.89
   }
 }

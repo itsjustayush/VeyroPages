@@ -9,19 +9,20 @@ This repository is separate from [VeyroLang](https://github.com/itsjustayush/Vey
 
 ## Honest headline (read `REPORT.md` for the measured numbers)
 
-- **17/17** Veyro programs here type-check with `vey check` and pass byte-identical
+- **21/21** Veyro programs here type-check with `vey check` and pass byte-identical
   output checks against their Python twins (or end-to-end `inspect.py` checks).
-- Veyro v0.6 runs on a **native Rust compiler and optimized stack bytecode VM**
+- Veyro v0.7 runs on a **native Rust compiler and optimized stack bytecode VM**
   (`VeyroLang/bin/vey`, zero dependencies), plus a **C99 native backend**
-  (`vey build --native`) and an **experimental WebAssembly (`.wasm`) emitter**
+  (`vey build --native`) and a **WebAssembly (`.wasm`) emitter**
   (`vey build --emit-wasm`).
   - On the **optimized VM** (`benchmarks/bench.py` vs CPython 3.12.16): faster or
     equal in **7 of 8** benchmarks, median ratio **0.78×** (startup **3.61 ms** vs
     **26.33 ms**).
-  - On the **C99 native backend** (`benchmarks/native_bench.py`): **11.98×–38.48×
-    faster than CPython** across `01_fizzbuzz`–`05_matrix` with byte-identical stdout.
-  - On the **WebAssembly emitter**: `sum_to(10M)` compiles in **7.04 ms** to
-    **90 bytes** and runs in **29.68 ms** inside Node.js v22.
+  - On the **C99 native backend** (`benchmarks/native_bench.py`): **8.97×–50.14×
+    faster than CPython** across **7/8** timed benchmarks (`01`–`05`, `07_bank`,
+    `08_rps`), plus `09_rpn` verified byte-identical (**8/8** native programs).
+  - On the **WebAssembly emitter**: `sum_to(10M)` compiles in **3.89 ms** to
+    **90 bytes** and runs in **29.89 ms** inside Node.js v22.
 
 ## Projects
 
@@ -33,9 +34,9 @@ This repository is separate from [VeyroLang](https://github.com/itsjustayush/Vey
 | 04 | [Fibonacci](projects/04_fibonacci/README.md) | Iterative (mod) and naive recursive Fibonacci | recursion, modulo, inference, C99 native |
 | 05 | [Matrix](projects/05_matrix/README.md) | N×N integer matrix multiply | `List<List<Int>>`, nested loops, C99 native |
 | 06 | [Word count](projects/06_wordcount/README.md) | Word frequencies from a file | `read_file`, `String` methods, `Map<String, Int>`, sorting lambda |
-| 07 | [Bank](projects/07_bank/README.md) | Account simulation | structs, methods, `requires:`/`ensures:`, `Result`, enums, `try`/`catch` |
-| 08 | [Rock Paper Scissors](projects/08_rps/README.md) | Deterministic tournament | enums, nested exhaustive `match` |
-| 09 | [RPN calculator](projects/09_rpn/README.md) | Stack calculator on fixed expressions | `Result`, string `match`, `try`/`catch`, int division |
+| 07 | [Bank](projects/07_bank/README.md) | Account simulation | structs, methods, contracts, `Result`, payload enums, `try`/`catch`, C99 native |
+| 08 | [Rock Paper Scissors](projects/08_rps/README.md) | Deterministic tournament | enums, nested exhaustive `match`, C99 native |
+| 09 | [RPN calculator](projects/09_rpn/README.md) | Stack calculator on fixed expressions | `Result`, string `match`, `try`/`catch`, C99 native |
 | 10 | [Agent inspect](projects/10_agent_inspect/README.md) | Task board + agent tooling demo | traits, impls, contracts, `vey describe` / `vey check --json` |
 | 11 | [Stdlib suite](projects/11_stdlib_suite/README.md) | Core stdlib exercise | `math`, `strings`, `path`, `regex`, `datetime`, `collections`, `json` |
 | 12 | [Data & CSV](projects/12_data_csv/README.md) | RFC-4180 CSV + tabular stats | `csv.parse_records`, `csv.stringify`, `data.*` |
@@ -44,6 +45,10 @@ This repository is separate from [VeyroLang](https://github.com/itsjustayush/Vey
 | 15 | [VUPI Python](projects/15_vupi_python/README.md) | Python bridge prototype | `vupi.available`, `python_version`, `has_package`, `call` |
 | 16 | [Testing & Props](projects/16_testing_props/README.md) | Assertions & property checking | `testing.assert_*`, `approx_eq`, deterministic `forall_int` (300 trials) |
 | 17 | [Git pkg & Live HTTP](projects/17_git_pkg_demo/README.md) | Go-style Git packages + live HTTP server | `vey add`, `vey install`, SHA-256 `veyro.lock`, `import`, `web.serve_routes` |
+| 18 | [v0.7 Stdlib suite](projects/18_stdlib_v07/README.md) | Extended platform modules | `bytes`, `set`, `yaml`, `xml`, `template`, `cache`, `queue`, `events`, `adb`, `crypto_cli` |
+| 19 | [Multi-runtime VUPI & Tasks](projects/19_vupi_multi_tasks/README.md) | Python + JS/Node + OS-thread isolates | `vupi.call`, `vupi.call_js`, `vupi.has_runtime`, `tasks.parallel_eval` |
+| 20 | [LSP, REPL, Trace & Shrinking](projects/20_lsp_repl_trace/README.md) | Dev/AI tooling check | `vey repl`, `vey lsp` (JSON-RPC 2.0), `--trace`, `--strict-pure`, shrinking |
+| 21 | [Native C99 full suite](projects/21_native_full_suite/README.md) | 8/8 native C99 verification | `01`–`05`, `07_bank`, `08_rps`, `09_rpn` byte-identical vs Python |
 
 ## Run
 

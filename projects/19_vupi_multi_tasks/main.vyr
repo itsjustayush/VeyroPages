@@ -1,0 +1,14 @@
+// VeyroPages 19 — Multi-runtime VUPI (Python + JS/Node) & OS-thread parallel isolate tasks.
+import vupi
+import tasks
+
+let py = match vupi.call("math", "hypot", [5, 12]) { Ok(v): int(v), Err(_): -1, _: -1 }
+let js = match vupi.call_js("path", "join", ["veyro", "v0.7", "app.vyr"]) { Ok(v): str(v), Err(e): "err:" + e, _: "err" }
+print("py_hypot=" + str(py) + " js_path=" + js)
+print("has_node=" + str(vupi.has_runtime("node")) + " has_go=" + str(vupi.has_runtime("go")) + " has_fake=" + str(vupi.has_runtime("no_such_lang_xyz")))
+
+let outs = tasks.parallel_eval(["print(10 + 5)", "print(6 * 7)", "print(100 - 1)"])
+let o0 = match outs[0] { Ok(s): s, Err(_): "err", _: "err" }
+let o1 = match outs[1] { Ok(s): s, Err(_): "err", _: "err" }
+let o2 = match outs[2] { Ok(s): s, Err(_): "err", _: "err" }
+print("tasks=" + o0 + "," + o1 + "," + o2)
