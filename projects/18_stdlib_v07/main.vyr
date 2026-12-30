@@ -1,0 +1,41 @@
+// VeyroPages 18 — v0.7 stdlib suite (bytes, set, yaml, xml, template, cache, queue, events, adb, crypto_cli).
+import bytes
+import set
+import yaml
+import xml
+import template
+import cache
+import queue
+import events
+import adb
+import crypto_cli
+
+let bs = bytes.from_str("Veyro")
+print("bytes_hex=" + bytes.to_hex(bs) + " bytes_len=" + str(bytes.len(bs)))
+
+let s1 = set.from_list([1, 2, 2, 3, 4])
+let s2 = set.from_list([3, 4, 5])
+print("set union=" + str(set.size(set.union(s1, s2))) + " inter=" + str(set.size(set.intersect(s1, s2))) + " diff=" + str(set.size(set.diff(s1, s2))))
+
+let y = match yaml.parse("service:\n  name: api\n  port: 9000\n") { Ok(v): v, Err(_): {} }
+print("yaml=" + str(y["service"]["name"]) + ":" + str(y["service"]["port"]))
+
+let attrs: Map<String, Any> = {"lang": "vyr"}
+print("xml=" + xml.element("code", "ok", attrs))
+let tv: Map<String, Any> = {"user": "<Ada>"}
+print("tmpl=" + template.render("Hello {{user}}", tv))
+
+cache.clear()
+cache.set("ans", 42, 60000)
+let cv = match cache.get("ans") { Some(v): v, None: -1 }
+print("cache=" + str(cv))
+
+let q: List<Int> = []
+let q2 = queue.push(queue.push(q, 1), 2)
+let dq = match queue.dequeue(q2) { Some(v): v, None: -1 }
+print("queue=" + str(dq) + " rem=" + str(q2.length))
+
+events.clear("build")
+events.emit("build", "ok")
+print("events=" + str(events.drain("build").length))
+print("adb_avail=" + str(adb.available()) + " openssl_avail=" + str(crypto_cli.openssl_available()))

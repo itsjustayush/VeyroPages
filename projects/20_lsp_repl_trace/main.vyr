@@ -1,0 +1,2 @@
+// VeyroPages 20 — Developer tooling check (REPL, JSON-RPC 2.0 LSP, --trace, --strict-pure, shrinking).
+print("devtools_demo=run inspect.py to verify REPL, LSP, --trace, --strict-pure, and shrinking")

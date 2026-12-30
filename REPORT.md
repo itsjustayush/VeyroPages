@@ -69,16 +69,20 @@ python3 benchmarks/bench.py      # regenerates results.json and REPORT.md
 
 ## Native C99 & WebAssembly Measurements (`benchmarks/native_bench.py`)
 
-Measured on `vey 0.6.0` vs CPython 3.12.16 on the same machine (5 repeats, median ms, **byte-identical stdout** across native C99, VM, and CPython):
+Measured on `vey 0.7.0` vs CPython 3.12.16 on the same machine (5 repeats, median ms, **byte-identical stdout** across native C99, VM, and CPython):
 
-| Benchmark | Native C99 (`vey build --native`) | Build time | v0.6 VM (`vey run`) | CPython 3.12 | Speedup vs CPython | Speedup vs VM |
+| Benchmark | Native C99 (`vey build --native`) | Build time | v0.7 VM (`vey run`) | CPython 3.12 | Speedup vs CPython | Speedup vs VM |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| `01_fizzbuzz` (`N=200000`) | **3.29 ms** | 143.21 ms | 67.39 ms | 116.93 ms | **35.54×** | 20.48× |
-| `02_primes` (`N=200000`) | **5.83 ms** | 150.61 ms | 129.13 ms | 224.36 ms | **38.48×** | 22.15× |
-| `03_sorting` (`N=12000`) | **11.73 ms** | 196.85 ms | 104.85 ms | 140.49 ms | **11.98×** | 8.94× |
-| `04_fibonacci` (`N=400000`) | **5.55 ms** | 194.29 ms | 102.04 ms | 94.48 ms | **17.02×** | 18.39× |
-| `05_matrix` (`N=80`) | **4.47 ms** | 200.27 ms | 163.69 ms | 133.50 ms | **29.87×** | 36.62× |
+| `01_fizzbuzz` (`N=200000`) | **2.92 ms** | 126.90 ms | 77.44 ms | 146.40 ms | **50.14×** | 26.52× |
+| `02_primes` (`N=200000`) | **4.59 ms** | 202.97 ms | 83.80 ms | 203.53 ms | **44.34×** | 18.26× |
+| `03_sorting` (`N=12000`) | **10.50 ms** | 179.71 ms | 94.11 ms | 94.15 ms | **8.97×** | 8.96× |
+| `04_fibonacci` (`N=400000`) | **4.37 ms** | 191.87 ms | 78.24 ms | 95.73 ms | **21.91×** | 17.90× |
+| `05_matrix` (`N=80`) | **5.91 ms** | 181.21 ms | 163.52 ms | 140.95 ms | **23.85×** | 27.67× |
+| `07_bank` (`N=30000`) | **5.19 ms** | 140.85 ms | 88.30 ms | 81.19 ms | **15.64×** | 17.01× |
+| `08_rps` (`N=60000`) | **5.64 ms** | 187.95 ms | 109.51 ms | 154.89 ms | **27.46×** | 19.42× |
 
-WebAssembly emitter (`vey build --emit-wasm`): `sum_to(10_000_000)` compiles in **7.04 ms** to a **90-byte** `.wasm` module and runs in **29.68 ms** in Node.js v22 `WebAssembly.instantiate` (`result=50000005000000`).
+*(Also `09_rpn` compiles natively and matches Python byte-for-byte — verified in `projects/21_native_full_suite/inspect.py`: **8/8 native C99 programs matched Python byte-for-byte**.)*
 
-Cross-language verification (`python3 tests/run_tests.py`): **17/17 projects passed**.
+WebAssembly emitter (`vey build --emit-wasm`): `sum_to(10_000_000)` compiles in **3.89 ms** to a **90-byte** `.wasm` module and runs in **29.89 ms** in Node.js v22 `WebAssembly.instantiate` (`result=50000005000000`).
+
+Cross-language verification (`python3 tests/run_tests.py`): **21/21 projects passed**.

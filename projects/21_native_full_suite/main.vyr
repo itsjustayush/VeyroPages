@@ -1,0 +1,2 @@
+// VeyroPages 21 — Native C99 full-feature suite verification (structs, enums, contracts, try/catch, Result).
+print("native_suite=run inspect.py to verify 01-05 and 07-09 compile natively with byte-identical output")
