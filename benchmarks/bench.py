@@ -39,6 +39,9 @@ def find_cli():
     env = os.environ.get("VEYRO_CLI")
     candidates = [
         env,
+        ROOT.parent / "VeyroLang" / "rust" / "target" / "release" / "vey",
+        ROOT.parent / "rust" / "target" / "release" / "vey",
+        ROOT / "VeyroLang" / "rust" / "target" / "release" / "vey",
         ROOT.parent / "VeyroLang" / "compiler" / "src" / "cli.ts",
         ROOT.parent / "compiler" / "src" / "cli.ts",
         ROOT / "VeyroLang" / "compiler" / "src" / "cli.ts",
@@ -46,16 +49,20 @@ def find_cli():
     for c in candidates:
         if c and Path(c).exists():
             return Path(c)
-    raise SystemExit("Cannot find Veyro CLI. Set VEYRO_CLI to compiler/src/cli.ts")
+    raise SystemExit("Cannot find Veyro CLI. Set VEYRO_CLI to the vey binary (or compiler/src/cli.ts)")
+
+
+def cli_cmd(cli, *args):
+    """Build the command line. Native binaries run directly; .ts needs node."""
+    if cli.suffix == ".ts":
+        node = shutil.which("node")
+        if not node:
+            raise SystemExit("node is required to run the TypeScript reference CLI")
+        return [node, str(cli), *args]
+    return [str(cli), *args]
 
 
 CLI = find_cli()
-
-
-def find_node():
-    if not NODE:
-        raise SystemExit("node is required")
-    return NODE
 
 
 def timed(cmd, env_overrides, repeats):
@@ -86,10 +93,11 @@ def timed(cmd, env_overrides, repeats):
 
 
 def main():
-    node = find_node()
     veyro_version = subprocess.run(
-        [node, str(CLI), "version"], cwd=ROOT, capture_output=True, text=True
+        cli_cmd(CLI, "version"), cwd=ROOT, capture_output=True, text=True
     ).stdout.strip()
+    native = CLI.suffix != ".ts"
+    backend = "native Rust compiler + stack bytecode VM" if native else "TypeScript compiler + tree-walking interpreter on Node"
     py_version = subprocess.run(
         [sys.executable, "--version"], capture_output=True, text=True
     ).stdout.strip() or platform.python_version()
@@ -97,7 +105,7 @@ def main():
     entries = []
     for name, env_overrides, repeats in CASES:
         project = ROOT / "projects" / name
-        veyro_cmd = [node, str(CLI), "run", str(project / "main.vyr")]
+        veyro_cmd = cli_cmd(CLI, "run", str(project / "main.vyr"))
         python_cmd = [sys.executable, str(project / "python" / "main.py")]
 
         v = timed(veyro_cmd, env_overrides, repeats)
@@ -105,7 +113,7 @@ def main():
         matched = v["stdout"] == p["stdout"]
 
         # Veyro type-check time (front end only, process startup included).
-        check = timed([node, str(CLI), "check", str(project / "main.vyr"), "--json"], {}, 3)
+        check = timed(cli_cmd(CLI, "check", str(project / "main.vyr"), "--json"), {}, 3)
         checks_ok = json.loads(check["stdout"]).get("ok") is True
 
         entry = {
@@ -129,7 +137,7 @@ def main():
             raise SystemExit(f"Output mismatch for {name}:\nVeyro: {v['stdout']!r}\nPython: {p['stdout']!r}")
 
     # Startup baseline: smallest possible program.
-    hello_veyro = timed([node, str(CLI), "run", str(ROOT / "benchmarks" / "hello.vyr")], {}, 5)
+    hello_veyro = timed(cli_cmd(CLI, "run", str(ROOT / "benchmarks" / "hello.vyr")), {}, 5)
     hello_python = timed([sys.executable, "-c", "print('hi')"], {}, 5)
 
     slower = [e for e in entries if e["ratio"] > 1.0]
@@ -141,7 +149,7 @@ def main():
         "generated_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
         "veyro_version": veyro_version,
         "python_version": py_version,
-        "node_version": subprocess.run([node, "--version"], capture_output=True, text=True).stdout.strip(),
+        "backend": backend,
         "platform": platform.platform(),
         "machine": platform.machine(),
         "cpu_count": os.cpu_count(),
@@ -170,7 +178,7 @@ def main():
         "Every number below comes from `benchmarks/results.json`; nothing is estimated by hand.\n"
     )
     lines.append(f"- Generated (UTC): {result['generated_utc']}")
-    lines.append(f"- Veyro: `{result['veyro_version']}` (TypeScript compiler, tree-walking interpreter on Node {result['node_version']})")
+    lines.append(f"- Veyro: `{result['veyro_version']}` ({backend})")
     lines.append(f"- Python: {result['python_version']} (CPython)")
     lines.append(f"- Machine: {result['platform']} ({result['machine']}), {result['cpu_count']} logical CPU(s)\n")
 
@@ -209,14 +217,16 @@ def main():
 
     lines.append("## Honest interpretation\n")
     lines.append(
-        "- Veyro is currently a **type checker plus a tree-walking interpreter written in TypeScript** "
-        "and running on Node.js. Python is a mature C implementation with decades of optimization. "
-        "It is expected that Veyro is slower on most compute loops today. The table above says "
-        "exactly where it is slower and by how much.\n"
-        "- A ratio is **not** a claim about the language design. It measures today's prototype backend. "
-        "No bytecode VM, JIT or native code generator exists yet in Veyro v0.2.\n"
-        "- Veyro pays a fixed startup cost per run (Node plus the TypeScript compiler loading). "
-        "Short scripts are dominated by that cost. `vey check` shows the parse + type-check part.\n"
+        f"- Veyro v0.3 is a **type checker plus a stack-based bytecode VM written in Rust** "
+        f"({backend}). Python is a mature C implementation with decades of optimization, tuned "
+        "startup and a large standard library. The table above says exactly where Veyro is "
+        "faster or slower and by how much.\n"
+        "- A ratio is **not** a claim about the language design. It measures today's backend. "
+        "No JIT and no native code generator exist yet in Veyro v0.3; the bytecode VM replaced "
+        "the v0.2 tree-walking interpreter.\n"
+        "- Veyro pays a fixed startup cost per run (process start plus parse, type check and "
+        "bytecode compile). Short scripts are dominated by that cost. `vey check` shows the "
+        "parse + type-check part.\n"
         "- Veyro's advantages today are not speed. They are static type checking before execution, "
         "exhaustive `match`, null-safe `Option`/`Result`, traits, runtime-checked `requires`/`ensures` "
         "contracts, and machine-readable `vey describe` / `vey check --json` output for agents. "
@@ -228,15 +238,15 @@ def main():
     lines.append(
         "The project mandate asks Veyro to take inspiration from Rattle (formal verification, "
         "contracts, verified backend) and Blood (memory safety without lifetime annotations, "
-        "services, property testing, model checking). Current status in Veyro v0.2:\n"
+        "services, property testing, model checking). Current status in Veyro v0.3:\n"
     )
-    lines.append("| Idea | Source | Veyro v0.2 status |")
+    lines.append("| Idea | Source | Veyro v0.3 status |")
     lines.append("| --- | --- | --- |")
     lines.append("| `requires` / `ensures` contracts | Rattle | **Implemented at runtime** (checked on every call; violations raise a catchable contract error). Conditions are statically type-checked as `Bool`. |")
     lines.append("| Formal proofs / mathematical verification | Rattle | **Not implemented.** No theorem prover, no proof checker, no verified backend. Runtime contracts are testing, not proof. |")
-    lines.append("| Ownership / borrow checking, no GC | Blood | **Not implemented.** v0.2 uses managed memory (JavaScript objects in Node). A memory model is an open design decision. |")
+    lines.append("| Ownership / borrow checking, no GC | Blood | **Not implemented.** v0.3 uses reference-counted managed values inside the VM. A memory model is an open design decision. |")
     lines.append("| Service-based dependencies (`needs:`) | Blood | **Not implemented / planned.** |")
-    lines.append("| Property-based and model-checking test tools | Blood | **Not implemented.** The current test runner is `node --test` on the compiler plus byte-for-byte cross-language checks in VeyroPages. |")
+    lines.append("| Property-based and model-checking test tools | Blood | **Not implemented.** Tests are `cargo test` + `node --test` on the compiler plus byte-for-byte cross-language checks in VeyroPages. |")
     lines.append("| Structured concurrency | Blood | **Not implemented.** |")
     lines.append("| AI-native compiler output | Veyro / Rattle-adjacent | **Partly implemented:** `vey describe`, `vey ast`, `vey check --json`, `vey run --json` errors. |")
     lines.append("| Incremental builds | Blood | **Not implemented.** |")
@@ -250,11 +260,11 @@ def main():
 
     lines.append("## What would actually make Veyro faster\n")
     lines.append(
-        "1. Compile to bytecode and run a register/stack VM (removes the AST-walk overhead).\n"
+        "1. (Done in v0.3) Compile to bytecode and run a stack VM.\n"
         "2. Add a typed intermediate representation and a native backend (e.g. LLVM or Cranelift) "
         "for compute-heavy programs.\n"
-        "3. Reduce per-call environment allocations in the interpreter; cache member lookups.\n"
-        "These are engineering work items, not claims. They are not implemented in v0.2.\n"
+        "3. Inline caches for member lookups and method calls; fewer heap allocations per call.\n"
+        "These are engineering work items, not claims. Items 2 and 3 are not implemented in v0.3.\n"
     )
 
     lines.append("## Reproduce\n")
