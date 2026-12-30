@@ -11,12 +11,15 @@ This repository is separate from [VeyroLang](https://github.com/itsjustayush/Vey
 
 - All Veyro programs here type-check with `vey check` and print the **same
   output** as their Python equivalents.
-- Today Veyro is a tree-walking interpreter on Node.js. On compute loops it is
-  **slower than CPython** in most cases. `REPORT.md` shows the measured ratio
-  for every project and does not hide it.
-- Veyro's current strengths are static checks, exhaustive matching,
+- Veyro v0.4 runs on a **native Rust compiler and optimized stack bytecode VM**
+  (`VeyroLang/bin/vey`, zero dependencies). On the latest measured run against
+  CPython 3.12.16, Veyro is **faster in 5 of 8** benchmarks and **slower in
+  3 of 8**, with a median Veyro/Python ratio of **0.75×** (startup 3.15 ms vs
+  27.24 ms). `REPORT.md` shows the exact measured ratio for every project.
+- Veyro's strengths include static checks, exhaustive matching,
   `Option` / `Result`, traits, runtime-checked contracts, and machine-readable
-  compiler output for agents — not raw speed.
+  compiler output (`vey check --json`, `vey describe`, `vey lint --json`,
+  `vey test --json`) for agents.
 
 ## Projects
 
@@ -35,8 +38,9 @@ This repository is separate from [VeyroLang](https://github.com/itsjustayush/Vey
 
 ## Run
 
-You need Node.js 24+ for Veyro and Python 3.10+ for the comparisons.
-Clone the two repositories side by side:
+You need Rust (stable, `cargo`) to build the native `vey` binary and Python
+3.10+ for the comparisons. (Node.js 24+ is only needed for the legacy v0.2
+TypeScript reference compiler.) Clone the two repositories side by side:
 
 ```sh
 git clone https://github.com/itsjustayush/VeyroLang.git
@@ -45,11 +49,11 @@ cd VeyroPages
 ```
 
 If the compiler is not at `../VeyroLang`, point `VEYRO_CLI` at
-`VeyroLang/compiler/src/cli.ts`.
+`VeyroLang/bin/vey` or `VeyroLang/rust/target/release/vey`.
 
 ```sh
 # Run a program
-node ../VeyroLang/compiler/src/cli.ts run projects/01_fizzbuzz/main.vyr
+../VeyroLang/bin/vey run projects/01_fizzbuzz/main.vyr
 # or, if the `vey` launcher is linked/on PATH
 vey run projects/01_fizzbuzz/main.vyr
 
