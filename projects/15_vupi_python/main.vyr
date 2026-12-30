@@ -1,0 +1,14 @@
+// VeyroPages 15 — VUPI Python interoperability bridge (honest checks; never fakes missing packages).
+import vupi
+
+if vupi.available() {
+    let ver = match vupi.python_version() { Ok(v): v, Err(e): "err:" + e }
+    let has_math = match vupi.has_package("math") { Ok(b): b, Err(_): false }
+    let has_fake = match vupi.has_package("torch_not_installed_xyz") { Ok(b): b, Err(_): true }
+    let hyp = match vupi.call("math", "hypot", [3, 4]) { Ok(v): int(v), Err(_): -1, _: -1 }
+    let avg = match vupi.call("statistics", "mean", [[10, 20, 30]]) { Ok(v): int(v), Err(_): -1, _: -1 }
+    print("vupi=ok has_math=" + str(has_math) + " has_fake=" + str(has_fake))
+    print("hypot=" + str(hyp) + " mean=" + str(avg) + " py_major=" + str(ver.slice(0, 2)))
+} else {
+    print("vupi=unavailable")
+}

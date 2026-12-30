@@ -1,0 +1,45 @@
+// VeyroPages 14 — Encoding (hex, base64, SHA-256), TOML config parsing, JSON table store, and SQLite3 CLI bridge.
+import encoding
+import toml
+import db
+import fs
+
+let msg = "VeyroLang v0.6!"
+let hx = encoding.hex_encode(msg)
+let hx_back = match encoding.hex_decode(hx) { Ok(s): s, Err(_): "" }
+let b64 = encoding.base64_encode(msg)
+let b64_back = match encoding.base64_decode(b64) { Ok(s): s, Err(_): "" }
+let digest = encoding.sha256("abc")
+print("hex_ok=" + str(hx_back == msg) + " b64_ok=" + str(b64_back == msg))
+print("sha256=" + digest)
+
+let cfg_txt = "[service]\nhost = \"127.0.0.1\"\nport = 8080\ntls = false\n"
+let cfg = match toml.parse(cfg_txt) { Ok(v): v, Err(_): {} }
+print("toml=" + str(cfg["service"]["host"]) + ":" + str(cfg["service"]["port"]) + " tls=" + str(cfg["service"]["tls"]))
+
+let store = "/tmp/veyropages_14_store.json"
+if fs.exists(store) {
+    fs.remove(store)
+}
+let r1: Map<String, Any> = {"id": 1, "name": "Ada"}
+let r2: Map<String, Any> = {"id": 2, "name": "Alan"}
+let _a = db.insert(store, "users", r1)
+let _b = db.insert(store, "users", r2)
+let hits = match db.find_eq(store, "users", "name", "Ada") { Ok(l): l, Err(_): [] }
+let _d = db.delete_eq(store, "users", "id", 1)
+let cnt = match db.count(store, "users") { Ok(n): n, Err(_): -1 }
+fs.remove(store)
+print("db_hits=" + str(hits.length) + " db_after_delete=" + str(cnt))
+
+if db.sqlite_available() {
+    let sp = "/tmp/veyropages_14_test.sqlite"
+    if fs.exists(sp) {
+        fs.remove(sp)
+    }
+    let _e = db.sqlite_exec(sp, "CREATE TABLE t (id INTEGER, label TEXT); INSERT INTO t VALUES (1, 'veyro');")
+    let qrows = match db.sqlite_query(sp, "SELECT id, label FROM t;") { Ok(l): l, Err(_): [] }
+    fs.remove(sp)
+    print("sqlite_rows=" + str(qrows.length) + " label=" + str(qrows[0]["label"]))
+} else {
+    print("sqlite_rows=unavailable")
+}

@@ -9,32 +9,41 @@ This repository is separate from [VeyroLang](https://github.com/itsjustayush/Vey
 
 ## Honest headline (read `REPORT.md` for the measured numbers)
 
-- All Veyro programs here type-check with `vey check` and print the **same
-  output** as their Python equivalents.
-- Veyro v0.4 runs on a **native Rust compiler and optimized stack bytecode VM**
-  (`VeyroLang/bin/vey`, zero dependencies). On the latest measured run against
-  CPython 3.12.16, Veyro is **faster in 5 of 8** benchmarks and **slower in
-  3 of 8**, with a median Veyro/Python ratio of **0.75×** (startup 3.15 ms vs
-  27.24 ms). `REPORT.md` shows the exact measured ratio for every project.
-- Veyro's strengths include static checks, exhaustive matching,
-  `Option` / `Result`, traits, runtime-checked contracts, and machine-readable
-  compiler output (`vey check --json`, `vey describe`, `vey lint --json`,
-  `vey test --json`) for agents.
+- **17/17** Veyro programs here type-check with `vey check` and pass byte-identical
+  output checks against their Python twins (or end-to-end `inspect.py` checks).
+- Veyro v0.6 runs on a **native Rust compiler and optimized stack bytecode VM**
+  (`VeyroLang/bin/vey`, zero dependencies), plus a **C99 native backend**
+  (`vey build --native`) and an **experimental WebAssembly (`.wasm`) emitter**
+  (`vey build --emit-wasm`).
+  - On the **optimized VM** (`benchmarks/bench.py` vs CPython 3.12.16): faster or
+    equal in **7 of 8** benchmarks, median ratio **0.78×** (startup **3.61 ms** vs
+    **26.33 ms**).
+  - On the **C99 native backend** (`benchmarks/native_bench.py`): **11.98×–38.48×
+    faster than CPython** across `01_fizzbuzz`–`05_matrix` with byte-identical stdout.
+  - On the **WebAssembly emitter**: `sum_to(10M)` compiles in **7.04 ms** to
+    **90 bytes** and runs in **29.68 ms** inside Node.js v22.
 
 ## Projects
 
 | # | Project | What it does | Veyro features shown |
 | --- | --- | --- | --- |
-| 01 | [FizzBuzz](projects/01_fizzbuzz/README.md) | FizzBuzz counters and checksum up to N | loops, `if`, `%`, `str()`, `getenv()` |
-| 02 | [Primes](projects/02_primes/README.md) | Sieve of Eratosthenes | `List<Bool>`, indexed assignment, `while` |
-| 03 | [Sorting](projects/03_sorting/README.md) | Recursive merge sort | typed recursion, `.slice()`, `.push()` |
-| 04 | [Fibonacci](projects/04_fibonacci/README.md) | Iterative (mod) and naive recursive Fibonacci | recursion, modulo, inference |
-| 05 | [Matrix](projects/05_matrix/README.md) | N×N integer matrix multiply | `List<List<Int>>`, nested loops |
+| 01 | [FizzBuzz](projects/01_fizzbuzz/README.md) | FizzBuzz counters and checksum up to N | loops, `if`, `%`, `str()`, `getenv()`, C99 native |
+| 02 | [Primes](projects/02_primes/README.md) | Sieve of Eratosthenes | `List<Bool>`, indexed assignment, `while`, C99 native |
+| 03 | [Sorting](projects/03_sorting/README.md) | Recursive merge sort | typed recursion, `.slice()`, `.push()`, C99 native |
+| 04 | [Fibonacci](projects/04_fibonacci/README.md) | Iterative (mod) and naive recursive Fibonacci | recursion, modulo, inference, C99 native |
+| 05 | [Matrix](projects/05_matrix/README.md) | N×N integer matrix multiply | `List<List<Int>>`, nested loops, C99 native |
 | 06 | [Word count](projects/06_wordcount/README.md) | Word frequencies from a file | `read_file`, `String` methods, `Map<String, Int>`, sorting lambda |
 | 07 | [Bank](projects/07_bank/README.md) | Account simulation | structs, methods, `requires:`/`ensures:`, `Result`, enums, `try`/`catch` |
 | 08 | [Rock Paper Scissors](projects/08_rps/README.md) | Deterministic tournament | enums, nested exhaustive `match` |
 | 09 | [RPN calculator](projects/09_rpn/README.md) | Stack calculator on fixed expressions | `Result`, string `match`, `try`/`catch`, int division |
 | 10 | [Agent inspect](projects/10_agent_inspect/README.md) | Task board + agent tooling demo | traits, impls, contracts, `vey describe` / `vey check --json` |
+| 11 | [Stdlib suite](projects/11_stdlib_suite/README.md) | Core stdlib exercise | `math`, `strings`, `path`, `regex`, `datetime`, `collections`, `json` |
+| 12 | [Data & CSV](projects/12_data_csv/README.md) | RFC-4180 CSV + tabular stats | `csv.parse_records`, `csv.stringify`, `data.*` |
+| 13 | [Web & API](projects/13_web_api/README.md) | HTML/JSON/URL/router helpers | `web.escape_html`, `html_doc`, `json_response`, `router_match`, `http.parse_url` |
+| 14 | [Encoding & Store](projects/14_encoding_store/README.md) | Encodings, TOML, JSON store & SQLite3 | `encoding` (hex/base64/SHA-256), `toml.parse`, `db.*` + `sqlite3` CLI bridge |
+| 15 | [VUPI Python](projects/15_vupi_python/README.md) | Python bridge prototype | `vupi.available`, `python_version`, `has_package`, `call` |
+| 16 | [Testing & Props](projects/16_testing_props/README.md) | Assertions & property checking | `testing.assert_*`, `approx_eq`, deterministic `forall_int` (300 trials) |
+| 17 | [Git pkg & Live HTTP](projects/17_git_pkg_demo/README.md) | Go-style Git packages + live HTTP server | `vey add`, `vey install`, SHA-256 `veyro.lock`, `import`, `web.serve_routes` |
 
 ## Run
 

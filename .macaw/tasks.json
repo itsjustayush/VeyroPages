@@ -2,6 +2,34 @@
   "protocol": "macaw",
   "version": "0.1",
   "project_id": "project_veyropages",
-  "updated_at": "2026-12-30T15:03:36Z",
-  "tasks": []
+  "updated_at": "2026-12-30T15:20:41Z",
+  "tasks": [
+    {
+      "contract_id": "v0.6-module-tests",
+      "project_id": "project_veyropages",
+      "objective": "Add runnable Veyro+Python twin programs for every v0.6 module (stdlib, data/CSV, web/API, encoding/store/sqlite, Python VUPI, property testing, Go-style git packages) plus C99 native & Wasm benchmarks.",
+      "requester_agent": "agent.local/antigravity",
+      "assigned_agent": "agent.local/antigravity",
+      "branch": "agent/antigravity/v0.6-module-tests",
+      "status": "COMPLETED",
+      "allowed_paths": [
+        "projects/11_stdlib_suite",
+        "projects/12_data_csv",
+        "projects/13_web_api",
+        "projects/14_encoding_store",
+        "projects/15_vupi_python",
+        "projects/16_testing_props",
+        "projects/17_git_pkg_demo",
+        "benchmarks/native_bench.py",
+        "benchmarks/native_results.json",
+        "benchmarks/results.json",
+        "tests/run_tests.py",
+        "REPORT.md",
+        "README.md"
+      ],
+      "deliverables": [
+        "v0.6-module-tests"
+      ]
+    }
+  ]
 }

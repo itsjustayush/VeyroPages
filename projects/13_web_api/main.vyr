@@ -1,0 +1,27 @@
+// VeyroPages 13 — Web building, HTML escaping, JSON responses, URL parsing, and route matching.
+import web
+import http
+
+let safe = web.escape_html("<script>alert('x&y')</script>")
+print("escaped=" + safe)
+let doc = web.html_doc("Veyro & Friends", "<p>Ready</p>")
+print("doc_len=" + str(doc.length))
+
+let payload: Map<String, Any> = {"created": true, "id": 7}
+let jr = web.json_response(201, payload)
+print("resp=" + str(jr["status"]) + " ct=" + str(jr["content_type"]) + " body=" + str(jr["body"]))
+
+let u = http.parse_url("http://localhost:8080/api/items?limit=10")
+print("url=" + u["scheme"] + "://" + u["host"] + ":" + u["port"] + u["path"] + "?" + u["query"])
+
+let hit = web.router_match("/users/:id/posts/:post", "/users/42/posts/9")
+let params = match hit {
+    Some(p): p
+    None: {}
+}
+print("route id=" + params["id"] + " post=" + params["post"])
+let miss = match web.router_match("/users/:id", "/orders/1") {
+    Some(_): "hit"
+    None: "miss"
+}
+print("miss=" + miss)

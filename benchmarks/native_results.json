@@ -1,0 +1,92 @@
+{
+  "generated_utc": "2026-12-30T15:19:01+00:00",
+  "veyro_version": "vey 0.6.0",
+  "python_version": "Python 3.12.16",
+  "platform": "Linux-6.18.65-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "cpu_count": 4,
+  "native_entries": [
+    {
+      "project": "01_fizzbuzz",
+      "supported": true,
+      "env": {
+        "N": "200000"
+      },
+      "repeats": 5,
+      "build_ms": 143.21,
+      "native_ms": 3.29,
+      "vm_ms": 67.39,
+      "python_ms": 116.93,
+      "speedup_vs_python": 35.54,
+      "speedup_vs_vm": 20.48,
+      "output_matched": true
+    },
+    {
+      "project": "02_primes",
+      "supported": true,
+      "env": {
+        "N": "200000"
+      },
+      "repeats": 5,
+      "build_ms": 150.61,
+      "native_ms": 5.83,
+      "vm_ms": 129.13,
+      "python_ms": 224.36,
+      "speedup_vs_python": 38.48,
+      "speedup_vs_vm": 22.15,
+      "output_matched": true
+    },
+    {
+      "project": "03_sorting",
+      "supported": true,
+      "env": {
+        "N": "12000"
+      },
+      "repeats": 5,
+      "build_ms": 196.85,
+      "native_ms": 11.73,
+      "vm_ms": 104.85,
+      "python_ms": 140.49,
+      "speedup_vs_python": 11.98,
+      "speedup_vs_vm": 8.94,
+      "output_matched": true
+    },
+    {
+      "project": "04_fibonacci",
+      "supported": true,
+      "env": {
+        "N": "400000"
+      },
+      "repeats": 5,
+      "build_ms": 194.29,
+      "native_ms": 5.55,
+      "vm_ms": 102.04,
+      "python_ms": 94.48,
+      "speedup_vs_python": 17.02,
+      "speedup_vs_vm": 18.39,
+      "output_matched": true
+    },
+    {
+      "project": "05_matrix",
+      "supported": true,
+      "env": {
+        "N": "80"
+      },
+      "repeats": 5,
+      "build_ms": 200.27,
+      "native_ms": 4.47,
+      "vm_ms": 163.69,
+      "python_ms": 133.5,
+      "speedup_vs_python": 29.87,
+      "speedup_vs_vm": 36.62,
+      "output_matched": true
+    }
+  ],
+  "wasm_kernel": {
+    "supported": true,
+    "build_ms": 7.04,
+    "bytes": 90,
+    "result": "50000005000000",
+    "ms": 29.68
+  }
+}

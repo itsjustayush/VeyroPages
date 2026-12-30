@@ -1,0 +1,21 @@
+// VeyroPages 11 — Standard library suite (math, strings, path, regex, datetime, collections, json).
+import math
+import strings
+import path
+import regex
+import datetime
+import collections
+import json
+
+print("gcd=" + str(math.gcd(48, 18)) + " lcm=" + str(math.lcm(12, 18)))
+print("clamp=" + str(int(math.clamp(15.0, 0.0, 10.0))) + " sqrt=" + str(int(math.sqrt(144.0))))
+print("trim=" + strings.trim("  Veyro  ") + " rev=" + strings.reverse("abcd") + " pad=" + strings.pad_left("7", 4, "0"))
+print("ext=" + path.ext("src/app/main.vyr") + " norm=" + path.normalize("a/b/../c/./d"))
+print("re_match=" + str(regex.is_match("^v[a-z]+\\d+$", "veyro06")) + " re_all=" + regex.find_all("\\d+", "a1b22c333").join("-"))
+let epoch = datetime.from_unix(0.0)
+print("epoch=" + str(epoch["iso"]) + " leap2024=" + str(datetime.is_leap_year(2024)) + " leap2025=" + str(datetime.is_leap_year(2025)))
+let uniq = collections.unique([3, 1, 2, 1, 3, 4])
+print("uniq_len=" + str(uniq.length) + " sum=" + str(int(collections.sum(uniq))) + " prod=" + str(int(collections.product(uniq))))
+print("chunks=" + str(collections.chunk([1, 2, 3, 4, 5], 2).length) + " range_step=" + str(collections.range_step(0, 10, 3).length))
+let obj = json.parse("{\"lang\":\"veyro\",\"ver\":6}")
+print("json=" + json.stringify(obj))

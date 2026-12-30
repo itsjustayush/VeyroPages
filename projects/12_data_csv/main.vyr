@@ -1,0 +1,18 @@
+// VeyroPages 12 — CSV parsing/serialization and tabular data analysis.
+import csv
+import data
+
+let raw = "name,team,score\n\"Ada, Lovelace\",core,96\nAlan,core,92\nGrace,web,98\nLinus,sys,90\nKen,sys,94"
+let recs = csv.parse_records(raw)
+print("rows=" + str(recs.length))
+print("first=" + recs[0]["name"])
+print("core_count=" + str(data.filter_eq(recs, "team", "core").length))
+let gc = data.group_count(recs, "team")
+print("groups core=" + str(gc["core"]) + " web=" + str(gc["web"]) + " sys=" + str(gc["sys"]))
+
+let scores = [96, 92, 98, 90, 94]
+print("sum=" + str(int(data.sum(scores))) + " mean=" + str(int(data.mean(scores))) + " median=" + str(int(data.median(scores))))
+print("min=" + str(int(data.min(scores))) + " max=" + str(int(data.max(scores))) + " var=" + str(int(data.variance(scores))))
+
+let exported = csv.stringify([["lang", "note"], ["veyro", "fast, clean"]])
+print("csv=" + exported)
